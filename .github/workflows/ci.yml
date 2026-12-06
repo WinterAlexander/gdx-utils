@@ -47,20 +47,14 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
-      - name: Set up Clang
-        uses: egor-tensin/setup-clang@v2.1
-        with:
-          version: 23
-          platform: x64
-      - name: Clone winterfmt
-        uses: actions/checkout@v5
-        with:
-          repository: WinterAlexander/winterfmt
-          path: winterfmt
-          ref: master
+      - name: Download winterfmt
+        run: |
+          curl -fsSL -o winterfmt.tar.gz \
+            https://github.com/WinterAlexander/winterfmt/releases/download/v23.1.7-winterfmt.1/winterfmt-clang-format-linux-x86_64.tar.gz
+          mkdir winterfmt
+          tar -xzf winterfmt.tar.gz -C winterfmt --strip-components=1
       - name: Check format
         run: |
-          export WINTERFMT_CLANG_FORMAT="clang-format-23"
-          $WINTERFMT_CLANG_FORMAT --version
-          source winterfmt/init.sh
-          winterfmt check
+          winterfmt/clang-format --version
+          find src -name '*.java' -print0 |
+            xargs -0 winterfmt/clang-format --style=file:winterfmt/.clang-format -n -Werror
