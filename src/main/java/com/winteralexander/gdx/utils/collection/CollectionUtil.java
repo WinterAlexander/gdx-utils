@@ -224,8 +224,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Selects the element of the array that is of greatest value according to the comparator. In case of equality, it
-	 * returns the first one encountered in the array
+	 * Selects the element of the array that is of greatest value according to the comparator. In
+	 * case of equality, it returns the first one encountered in the array
 	 *
 	 * @param array array to select greatest element
 	 * @param comparator to determine greatest element
@@ -257,8 +257,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Returns a random element in the specified array. NOT THREAD SAFE. Use {@link #random(Random, Object[])} for
-	 * thread safe version
+	 * Returns a random element in the specified array. NOT THREAD SAFE. Use {@link #random(Random,
+	 * Object[])} for thread safe version
 	 *
 	 * @param array array of elements to pick from
 	 * @param <T> type of elements
@@ -281,9 +281,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Finds the index of an element in an array. Equality is defined by the equals() function. If the element could
-	 * not
-	 * be found in the array, returns -1 instead.
+	 * Finds the index of an element in an array. Equality is defined by the equals() function. If
+	 * the element could not be found in the array, returns -1 instead.
 	 *
 	 * @param array array of elements to find the index
 	 * @param element element to find
@@ -299,8 +298,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity. The alternate
-	 * overload is prefered.
+	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity.
+	 * The alternate overload is prefered.
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
@@ -308,7 +307,8 @@ public class CollectionUtil {
 	 * @return true if the predicate matches any element in the iterable
 	 * @see CollectionUtil#any(Iterable, Predicate)
 	 */
-	public static <T> boolean areAny(Iterable<T> array, com.badlogic.gdx.utils.Predicate<T> predicate) {
+	public static <T> boolean areAny(Iterable<T> array,
+			com.badlogic.gdx.utils.Predicate<T> predicate) {
 		for(T element : array)
 			if(predicate.evaluate(element))
 				return true;
@@ -317,8 +317,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity. The alternate
-	 * overload is prefered.
+	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity.
+	 * The alternate overload is prefered.
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
@@ -335,8 +335,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates elements of an array and returns true if any of the element match the specified predicate. May not
-	 * evaluate all elements if one is found to be true early.
+	 * Evaluates elements of an array and returns true if any of the element match the specified
+	 * predicate. May not evaluate all elements if one is found to be true early.
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
@@ -352,8 +352,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates elements of an array and returns true if any of the elements matches the specified predicate. May not
-	 * evaluate all elements if one is found to be true early.
+	 * Evaluates elements of an array and returns true if any of the elements matches the specified
+	 * predicate. May not evaluate all elements if one is found to be true early.
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
@@ -369,8 +369,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates integers of an array and returns true if any of the integers matches the specified predicate. May not
-	 * evaluate all integers if one is found to be true early.
+	 * Evaluates integers of an array and returns true if any of the integers matches the specified
+	 * predicate. May not evaluate all integers if one is found to be true early.
 	 *
 	 * @param array array of integers to evaluate
 	 * @param predicate predicate to test on integers
@@ -385,8 +385,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates integers of an array and returns true if any of the integers matches the specified predicate. May not
-	 * evaluate all integers if one is found to be true early.
+	 * Evaluates integers of an array and returns true if any of the integers matches the specified
+	 * predicate. May not evaluate all integers if one is found to be true early.
 	 *
 	 * @param array array of integers to evaluate
 	 * @param predicate predicate to test on integers
@@ -401,8 +401,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates floats of an array and returns true if any of the floats matches the specified predicate. May not
-	 * evaluate all floats if one is found to be true early.
+	 * Evaluates floats of an array and returns true if any of the floats matches the specified
+	 * predicate. May not evaluate all floats if one is found to be true early.
 	 *
 	 * @param array array of floats to evaluate
 	 * @param predicate predicate to test on floats
@@ -417,8 +417,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates doubles of an array and returns true if any of the doubles matches the specified predicate. May not
-	 * evaluate all doubles if one is found to be true early.
+	 * Evaluates doubles of an array and returns true if any of the doubles matches the specified
+	 * predicate. May not evaluate all doubles if one is found to be true early.
 	 *
 	 * @param array array of doubles to evaluate
 	 * @param predicate predicate to test on doubles
@@ -433,8 +433,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity. The alternate
-	 * overload is prefered.
+	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity.
+	 * The alternate overload is prefered.
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate libGDX predicate to test on elements
@@ -442,7 +442,8 @@ public class CollectionUtil {
 	 * @return true if the predicate matches all elements in the iterable
 	 * @see CollectionUtil#all(Iterable, Predicate)
 	 */
-	public static <T> boolean areAll(Iterable<T> array, com.badlogic.gdx.utils.Predicate<T> predicate) {
+	public static <T> boolean areAll(Iterable<T> array,
+			com.badlogic.gdx.utils.Predicate<T> predicate) {
 		for(T element : array)
 			if(!predicate.evaluate(element))
 				return false;
@@ -451,8 +452,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity. The alternate
-	 * overload is prefered.
+	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity.
+	 * The alternate overload is prefered.
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate libGDX predicate to test on elements
@@ -469,8 +470,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates elements of an array and returns true if all the elements match the specified predicate. May not
-	 * evaluate all elements if one is found to be false early.
+	 * Evaluates elements of an array and returns true if all the elements match the specified
+	 * predicate. May not evaluate all elements if one is found to be false early.
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
@@ -486,8 +487,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates elements of an array and returns true if all the elements match the specified predicate. May not
-	 * evaluate all elements if one is found to be false early.
+	 * Evaluates elements of an array and returns true if all the elements match the specified
+	 * predicate. May not evaluate all elements if one is found to be false early.
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
@@ -503,8 +504,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates integers of an array and returns true if all the integers match the specified predicate. May not
-	 * evaluate all integers if one is found to be false early.
+	 * Evaluates integers of an array and returns true if all the integers match the specified
+	 * predicate. May not evaluate all integers if one is found to be false early.
 	 *
 	 * @param array array of integers to evaluate
 	 * @param predicate predicate to test on integers
@@ -519,8 +520,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates integers of an array and returns true if all the integers match the specified predicate. May not
-	 * evaluate all integers if one is found to be false early.
+	 * Evaluates integers of an array and returns true if all the integers match the specified
+	 * predicate. May not evaluate all integers if one is found to be false early.
 	 *
 	 * @param array array of integers to evaluate
 	 * @param predicate predicate to test on integers
@@ -535,8 +536,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates floats of an array and returns true if all the floats match the specified predicate. May not evaluate
-	 * all floats if one is found to be false early.
+	 * Evaluates floats of an array and returns true if all the floats match the specified
+	 * predicate. May not evaluate all floats if one is found to be false early.
 	 *
 	 * @param array array of floats to evaluate
 	 * @param predicate predicate to test on floats
@@ -551,9 +552,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Evaluates doubles of an array and returns true if all the doubles match the specified predicate. May not
-	 * evaluate
-	 * all doubles if one is found to be false early.
+	 * Evaluates doubles of an array and returns true if all the doubles match the specified
+	 * predicate. May not evaluate all doubles if one is found to be false early.
 	 *
 	 * @param array array of doubles to evaluate
 	 * @param predicate predicate to test on doubles
@@ -641,7 +641,9 @@ public class CollectionUtil {
 	}
 
 	public static <T> ObjectSet<T> toGdxSet(Iterator<T> iterator, int initialCapacity) {
-		ObjectSet<T> set = initialCapacity <= 0 ? new ObjectSet<>() : new ObjectSet<>(initialCapacity);
+		ObjectSet<T> set = initialCapacity <= 0
+				? new ObjectSet<>()
+				: new ObjectSet<>(initialCapacity);
 		while(iterator.hasNext())
 			set.add(iterator.next());
 		return set;
@@ -691,7 +693,8 @@ public class CollectionUtil {
 		for(T[] array : arrays)
 			totalLength += array.length;
 
-		@SuppressWarnings("unchecked") T[] result = (T[])java.lang.reflect.Array.newInstance(type, totalLength);
+		@SuppressWarnings("unchecked")
+		T[] result = (T[])java.lang.reflect.Array.newInstance(type, totalLength);
 
 		int index = 0;
 		for(T[] array : arrays) {
@@ -728,7 +731,8 @@ public class CollectionUtil {
 		Arrays.sort(array.items, 0, array.size, comparator);
 	}
 
-	public static <K, V> void putAll(IdentityMap<K, V> into, IdentityMap<? extends K, ? extends V> content) {
+	public static <K, V> void putAll(IdentityMap<K, V> into,
+			IdentityMap<? extends K, ? extends V> content) {
 		into.ensureCapacity(content.size);
 		for(Entry<? extends K, ? extends V> entry : content)
 			into.put(entry.key, entry.value);
@@ -783,7 +787,8 @@ public class CollectionUtil {
 		for(V value : values) {
 			K key = keyFromValue.apply(value);
 			if(map.containsKey(key))
-				throw new IllegalArgumentException("Two values with the same key in call to " + "toGdxMap");
+				throw new IllegalArgumentException("Two values with the same key in call to "
+						+ "toGdxMap");
 			map.put(key, value);
 		}
 		return map;
@@ -849,7 +854,7 @@ public class CollectionUtil {
 		return output;
 	}
 
-	@SuppressWarnings({ "rawtypes", "RedundantCast", "unchecked" })
+	@SuppressWarnings({"rawtypes", "RedundantCast", "unchecked"})
 	public static <T> Iterable<T> castIterable(Iterable<?> other) {
 		return (Iterable<T>)(Iterable)other;
 	}
@@ -976,7 +981,8 @@ public class CollectionUtil {
 	}
 
 	/**
-	 * Selects a single element from the provided iterable, throwing if there are not exactly one element available
+	 * Selects a single element from the provided iterable, throwing if there are not exactly one
+	 * element available
 	 *
 	 * @param iterable iterable to select a single element from
 	 * @param <T> type of the elements
