@@ -128,4 +128,17 @@ public class CollectionUtilTest {
 		assertEquals(-7, array.get(32));
 		assertEquals(-8, array.get(33));
 	}
+
+	@Test
+	public void testSingle() {
+		Array<Object> array = new Array<>();
+		array.add(Boolean.FALSE);
+		assertEquals(Boolean.FALSE, CollectionUtil.single(array));
+
+		array.add(Integer.valueOf(2));
+		assertThrows(IllegalArgumentException.class, () -> CollectionUtil.single(array));
+
+		array.clear();
+		assertThrows(IllegalArgumentException.class, () -> CollectionUtil.single(array));
+	}
 }

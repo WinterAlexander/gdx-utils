@@ -52,6 +52,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of integers
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -61,6 +62,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of floats
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -70,6 +72,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of longs
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -79,6 +82,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of doubles
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -88,6 +92,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of shorts
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -97,6 +102,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of bytes
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -106,6 +112,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of booleans
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -115,9 +122,10 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array
+	 *
 	 * @param array array to get the last element of
-	 * @return last element
 	 * @param <T> type of array elements
+	 * @return last element
 	 */
 	public static <T> T last(T[] array) {
 		return array[array.length - 1];
@@ -125,9 +133,10 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array
+	 *
 	 * @param array array to get the last element of
-	 * @return last element
 	 * @param <T> type of array elements
+	 * @return last element
 	 */
 	public static <T> T last(Array<T> array) {
 		if(array.size == 0)
@@ -138,6 +147,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of ints
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -150,6 +160,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of longs
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -162,6 +173,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of floats
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -174,6 +186,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of shorts
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -186,6 +199,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of bytes
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -198,6 +212,7 @@ public class CollectionUtil {
 
 	/**
 	 * Retrieves the last element of an array of booleans
+	 *
 	 * @param array array to get the last element of
 	 * @return last element
 	 */
@@ -211,10 +226,11 @@ public class CollectionUtil {
 	/**
 	 * Selects the element of the array that is of greatest value according to the comparator. In
 	 * case of equality, it returns the first one encountered in the array
+	 *
 	 * @param array array to select greatest element
 	 * @param comparator to determine greatest element
-	 * @return greatest element in array
 	 * @param <T> type of array elements
+	 * @return greatest element in array
 	 */
 	public static <T> T greatest(T[] array, Comparator<T> comparator) {
 		if(array.length == 0)
@@ -233,20 +249,20 @@ public class CollectionUtil {
 	 * @param array array to get iterable over a range of its values
 	 * @param startIndex start index of the range, inclusive
 	 * @param endIndex end index of the range, exclusive
-	 * @return iterable object to iterange over range of array
 	 * @param <T> type of array elements
+	 * @return iterable object to iterange over range of array
 	 */
 	public static <T> Iterable<T> range(T[] array, int startIndex, int endIndex) {
 		return new JavaArrayIndexIterator<>(array, startIndex, endIndex);
 	}
 
 	/**
-	 * Returns a random element in the specified array. NOT THREAD SAFE. Use
-	 * {@link #random(Random, Object[])} for thread safe version
+	 * Returns a random element in the specified array. NOT THREAD SAFE. Use {@link #random(Random,
+	 * Object[])} for thread safe version
 	 *
 	 * @param array array of elements to pick from
-	 * @return a random element in the array
 	 * @param <T> type of elements
+	 * @return a random element in the array
 	 */
 	public static <T> T random(T[] array) {
 		return random(DEFAULT_RANDOM, array);
@@ -257,8 +273,8 @@ public class CollectionUtil {
 	 *
 	 * @param random random number generator to use
 	 * @param array array of elements to pick from
-	 * @return a random element in the array
 	 * @param <T> type of elements
+	 * @return a random element in the array
 	 */
 	public static <T> T random(Random random, T[] array) {
 		return array[random.nextInt(array.length)];
@@ -270,8 +286,8 @@ public class CollectionUtil {
 	 *
 	 * @param array array of elements to find the index
 	 * @param element element to find
-	 * @return index of element in array, or -1 if not found
 	 * @param <T> type of elements
+	 * @return index of element in array, or -1 if not found
 	 */
 	public static <T> int indexOf(T[] array, T element) {
 		for(int i = 0; i < array.length; i++)
@@ -284,10 +300,11 @@ public class CollectionUtil {
 	/**
 	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity.
 	 * The alternate overload is prefered.
+	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
-	 * @return true if the predicate matches any element in the iterable
 	 * @param <T> type of elements
+	 * @return true if the predicate matches any element in the iterable
 	 * @see CollectionUtil#any(Iterable, Predicate)
 	 */
 	public static <T> boolean areAny(Iterable<T> array,
@@ -302,10 +319,11 @@ public class CollectionUtil {
 	/**
 	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity.
 	 * The alternate overload is prefered.
+	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
-	 * @return true if the predicate matches any element in the array
 	 * @param <T> type of elements
+	 * @return true if the predicate matches any element in the array
 	 * @see CollectionUtil#any(Object[], Predicate)
 	 */
 	public static <T> boolean areAny(T[] array, com.badlogic.gdx.utils.Predicate<T> predicate) {
@@ -322,8 +340,8 @@ public class CollectionUtil {
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
-	 * @return true if the predicate matches any element in the iterable
 	 * @param <T> type of elements
+	 * @return true if the predicate matches any element in the iterable
 	 */
 	public static <T> boolean any(Iterable<T> array, Predicate<T> predicate) {
 		for(T element : array)
@@ -339,8 +357,8 @@ public class CollectionUtil {
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
-	 * @return true if the predicate matches any element in the array
 	 * @param <T> type of elements
+	 * @return true if the predicate matches any element in the array
 	 */
 	public static <T> boolean any(T[] array, Predicate<T> predicate) {
 		for(T element : array)
@@ -417,10 +435,11 @@ public class CollectionUtil {
 	/**
 	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity.
 	 * The alternate overload is prefered.
+	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate libGDX predicate to test on elements
-	 * @return true if the predicate matches all elements in the iterable
 	 * @param <T> type of elements
+	 * @return true if the predicate matches all elements in the iterable
 	 * @see CollectionUtil#all(Iterable, Predicate)
 	 */
 	public static <T> boolean areAll(Iterable<T> array,
@@ -435,10 +454,11 @@ public class CollectionUtil {
 	/**
 	 * "Overload" that takes a libGDX Predicate. Can't be a true overload without lambda ambiguity.
 	 * The alternate overload is prefered.
+	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate libGDX predicate to test on elements
-	 * @return true if the predicate matches all elements in the array
 	 * @param <T> type of elements
+	 * @return true if the predicate matches all elements in the array
 	 * @see CollectionUtil#all(Object[], Predicate)
 	 */
 	public static <T> boolean areAll(T[] array, com.badlogic.gdx.utils.Predicate<T> predicate) {
@@ -455,8 +475,8 @@ public class CollectionUtil {
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
-	 * @return true if the predicate matches all elements in the iterable
 	 * @param <T> type of elements
+	 * @return true if the predicate matches all elements in the iterable
 	 */
 	public static <T> boolean all(Iterable<T> array, Predicate<T> predicate) {
 		for(T element : array)
@@ -472,8 +492,8 @@ public class CollectionUtil {
 	 *
 	 * @param array array of elements to evaluate
 	 * @param predicate predicate to test on elements
-	 * @return true if the predicate matches all elements in the array
 	 * @param <T> type of elements
+	 * @return true if the predicate matches all elements in the array
 	 */
 	public static <T> boolean all(T[] array, Predicate<T> predicate) {
 		for(T element : array)
@@ -958,5 +978,27 @@ public class CollectionUtil {
 		for(long i = start; i * dir < end * dir; i += dir)
 			array.add(i);
 		return array;
+	}
+
+	/**
+	 * Selects a single element from the provided iterable, throwing if there are not exactly one
+	 * element available
+	 *
+	 * @param iterable iterable to select a single element from
+	 * @param <T> type of the elements
+	 * @return the element that is in the iterable
+	 * @throws IllegalArgumentException if the iterable's number of elements is not one
+	 */
+	public static <T> T single(Iterable<T> iterable) {
+		Iterator<T> it = iterable.iterator();
+		if(!it.hasNext())
+			throw new IllegalArgumentException("Provided iterable has no element");
+
+		T value = it.next();
+
+		if(it.hasNext())
+			throw new IllegalArgumentException("Provided iterable has multiple elements");
+
+		return value;
 	}
 }
