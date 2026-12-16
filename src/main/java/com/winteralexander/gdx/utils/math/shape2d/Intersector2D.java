@@ -175,9 +175,7 @@ public class Intersector2D {
 
 		if(lineMinX < rectX1 && lineMaxX > rectX1) { // if it crosses the left limit
 			float lineYAtCollision = lineY1
-					+ (
-							  lineY2 - lineY1)
-							* (rectX1 - lineX1) / (lineX2 - lineX1);
+					+ (lineY2 - lineY1) * (rectX1 - lineX1) / (lineX2 - lineX1);
 
 			if(lineYAtCollision > rectY1 && lineYAtCollision < rectY2)
 				return true;
@@ -185,9 +183,7 @@ public class Intersector2D {
 
 		if(lineMinX < rectX2 && lineMaxX > rectX2) { // if it crosses the right limit
 			float lineYAtCollision = lineY1
-					+ (
-							  lineY2 - lineY1)
-							* (rectX2 - lineX1) / (lineX2 - lineX1);
+					+ (lineY2 - lineY1) * (rectX2 - lineX1) / (lineX2 - lineX1);
 
 			if(lineYAtCollision > rectY1 && lineYAtCollision < rectY2)
 				return true;
@@ -195,9 +191,7 @@ public class Intersector2D {
 
 		if(lineMinY < rectY1 && lineMaxY > rectY1) { // if it crosses the bottom limit
 			float lineXAtCollision = lineX1
-					+ (
-							  lineX2 - lineX1)
-							* (rectY1 - lineY1) / (lineY2 - lineY1);
+					+ (lineX2 - lineX1) * (rectY1 - lineY1) / (lineY2 - lineY1);
 
 			if(lineXAtCollision > rectX1 && lineXAtCollision < rectX2)
 				return true;
@@ -205,9 +199,7 @@ public class Intersector2D {
 
 		if(lineMinY < rectY2 && lineMaxY > rectY2) { // if it crosses the top limit
 			float lineXAtCollision = lineX1
-					+ (
-							  lineX2 - lineX1)
-							* (rectY2 - lineY1) / (lineY2 - lineY1);
+					+ (lineX2 - lineX1) * (rectY2 - lineY1) / (lineY2 - lineY1);
 
 			return lineXAtCollision > rectX1 && lineXAtCollision < rectX2;
 		}

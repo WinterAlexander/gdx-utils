@@ -328,9 +328,7 @@ public class Intersector3D {
 				|| !intersectTriangleRay(second, tmpIntersectRay, tol, tmpSegment2))
 			return TriangleIntersectionResult.NONE;
 
-		boolean firstIsEdge = !tmpSegment1.a.epsilonEquals(
-									  tmpSegment1.b,
-									  tol)
+		boolean firstIsEdge = !tmpSegment1.a.epsilonEquals(tmpSegment1.b, tol)
 				&& (intersectSegmentSegment(tmpSegment1.a,
 							tmpSegment1.b,
 							first.p1,
@@ -352,9 +350,7 @@ public class Intersector3D {
 								   tol,
 								   tmpIntersection1)
 								== COLLINEAR);
-		boolean secondIsEdge = !tmpSegment2.a.epsilonEquals(
-									   tmpSegment2.b,
-									   tol)
+		boolean secondIsEdge = !tmpSegment2.a.epsilonEquals(tmpSegment2.b, tol)
 				&& (intersectSegmentSegment(tmpSegment2.a,
 							tmpSegment2.b,
 							second.p1,
@@ -789,8 +785,7 @@ public class Intersector3D {
 		float pU = tmpSegDir1.dot(x - triangle.p1.x, y - triangle.p1.y, z - triangle.p1.z) / len2;
 		float pV = tmpSegDir2.dot(x - triangle.p1.x, y - triangle.p1.y, z - triangle.p1.z) / h2;
 
-		float p3U = tmpSegDir1.dot(
-							triangle.p3.x - triangle.p1.x,
+		float p3U = tmpSegDir1.dot(triangle.p3.x - triangle.p1.x,
 							triangle.p3.y - triangle.p1.y,
 							triangle.p3.z - triangle.p1.z)
 				/ len2;

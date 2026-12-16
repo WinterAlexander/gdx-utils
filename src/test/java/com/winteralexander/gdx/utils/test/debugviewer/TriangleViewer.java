@@ -142,8 +142,7 @@ public class TriangleViewer implements ApplicationListener {
 		InputUtil.registerInput(new InputAdapter() {
 			@Override
 			public boolean keyDown(int keycode) {
-				float amount = (
-									   Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) ? -1f : 1f)
+				float amount = (Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) ? -1f : 1f)
 						* Gdx.graphics.getDeltaTime();
 				switch(keycode) {
 					case Input.Keys.X:
