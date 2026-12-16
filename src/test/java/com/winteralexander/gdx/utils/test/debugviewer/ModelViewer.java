@@ -107,8 +107,7 @@ public class ModelViewer extends ApplicationAdapter {
 					|| instance.model.meshes.get(0).getVertexAttribute(ColorUnpacked) != null)
 				continue;
 
-			boolean hasTex = instance.model.meshes.get(0)
-					.getVertexAttribute(TextureCoordinates)
+			boolean hasTex = instance.model.meshes.get(0).getVertexAttribute(TextureCoordinates)
 					!= null;
 
 			for(int i = 0; i < instance.materials.size; i++) {
@@ -143,8 +142,7 @@ public class ModelViewer extends ApplicationAdapter {
 					ShortBuffer idxBuffer = mesh.getIndicesBuffer(false);
 
 					int vSize = mesh.getVertexSize() / 4;
-					int norOffset = mesh.getVertexAttribute(VertexAttributes.Usage.Normal)
-							.offset
+					int norOffset = mesh.getVertexAttribute(VertexAttributes.Usage.Normal).offset
 							/ 4;
 
 					for(int tri = 0; tri < mesh.getNumIndices() / 3; tri++) {

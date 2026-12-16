@@ -20,21 +20,24 @@ import static java.lang.Math.*;
  */
 public class Intersector3D {
 	private static final Ray tmpIntersectRay = new Ray();
-	private static final Ray tmpEdgeLine1 = new Ray(), tmpEdgeLine2 = new Ray(),
-							 tmpEdgeLine3 = new Ray();
-	private static final Vector3 tmpIntersection1 = new Vector3(), tmpIntersection2 = new Vector3(),
-								 tmpIntersection3 = new Vector3();
-	private static final SegmentPlus
-			tmpSegment1 = new SegmentPlus(),
-			tmpSegment2 = new SegmentPlus(), tmpSegmentOut = new SegmentPlus();
-	private static final Vector3 tmpSegDir1 = new Vector3(), tmpSegDir2 = new Vector3(),
-								 tmpVec1 = new Vector3(), tmpVec2 = new Vector3();
+	private static final Ray tmpEdgeLine1 = new Ray(),
+			tmpEdgeLine2 = new Ray(),
+			tmpEdgeLine3 = new Ray();
+	private static final Vector3 tmpIntersection1 = new Vector3(),
+			tmpIntersection2 = new Vector3(),
+			tmpIntersection3 = new Vector3();
+	private static final SegmentPlus tmpSegment1 = new SegmentPlus(),
+			tmpSegment2 = new SegmentPlus(),
+			tmpSegmentOut = new SegmentPlus();
+	private static final Vector3 tmpSegDir1 = new Vector3(),
+			tmpSegDir2 = new Vector3(),
+			tmpVec1 = new Vector3(),
+			tmpVec2 = new Vector3();
 	private static final Triangle tmpTriangle = new Triangle();
 	private static final Plane tmpPlane = new Plane();
-	private static final Polygon
-			tmpPolygon1 = new Polygon(
-					new float[6]),
-			tmpPolygon2 = new Polygon(new float[6]), tmpPolygon3 = new Polygon(new float[6]);
+	private static final Polygon tmpPolygon1 = new Polygon(new float[6]),
+			tmpPolygon2 = new Polygon(new float[6]),
+			tmpPolygon3 = new Polygon(new float[6]);
 
 	private Intersector3D() {}
 

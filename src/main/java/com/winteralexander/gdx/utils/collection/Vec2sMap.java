@@ -162,8 +162,8 @@ public class Vec2sMap<V> implements Iterable<Vec2sMap.Entry<V>> {
 		}
 	}
 
-	public static class
-			EntriesRedirectIterator<V> implements Iterable<Entry<V>>, Iterator<Entry<V>> {
+	public static class EntriesRedirectIterator<V> implements Iterable<Entry<V>>,
+			Iterator<Entry<V>> {
 		private final IntMap<V> map;
 		private IntMap.Entries<V> it = null;
 		private final Entry<V> tmpEntry = new Entry<>();

@@ -230,8 +230,7 @@ public class Rectangle implements Shape {
 
 			tmpVec2.set(getPosition()).sub(((Circle)shape).getPosition());
 
-			return Math.abs(tmpVec2.x) <= getSize()
-					.x / 2f - ((Circle)shape).getRadius()
+			return Math.abs(tmpVec2.x) <= getSize().x / 2f - ((Circle)shape).getRadius()
 					&& Math.abs(tmpVec2.y) <= getSize().y / 2f - ((Circle)shape).getRadius();
 		}
 
@@ -242,8 +241,7 @@ public class Rectangle implements Shape {
 
 			tmpVec2.set(getPosition()).sub(((Annulus)shape).getPosition());
 
-			return Math.abs(tmpVec2.x) <= getSize()
-					.x / 2f - ((Annulus)shape).getOuterRadius()
+			return Math.abs(tmpVec2.x) <= getSize().x / 2f - ((Annulus)shape).getOuterRadius()
 					&& Math.abs(tmpVec2.y) <= getSize().y / 2f - ((Annulus)shape).getOuterRadius();
 		}
 

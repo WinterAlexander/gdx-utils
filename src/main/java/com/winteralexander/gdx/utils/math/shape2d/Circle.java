@@ -136,8 +136,7 @@ public class Circle implements Shape {
 
 			tmpVec2.set(getPosition()).sub(((Circle)shape).getPosition());
 
-			return getPosition()
-					.dst2(((Circle)shape).getPosition())
+			return getPosition().dst2(((Circle)shape).getPosition())
 					<= pow2(getRadius() - ((Circle)shape).getRadius());
 		}
 
@@ -147,8 +146,7 @@ public class Circle implements Shape {
 
 			tmpVec2.set(getPosition()).sub(((Annulus)shape).getPosition());
 
-			return getPosition()
-					.dst2(((Annulus)shape).getPosition())
+			return getPosition().dst2(((Annulus)shape).getPosition())
 					<= pow2(getRadius() - ((Annulus)shape).getOuterRadius());
 		}
 
