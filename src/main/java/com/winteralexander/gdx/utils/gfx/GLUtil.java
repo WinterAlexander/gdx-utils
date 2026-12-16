@@ -33,16 +33,17 @@ public class GLUtil {
 	private static int maxAliasedLineWidth = -1;
 
 	private static int getSingleInteger(int key) {
-		IntBuffer
-				buffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asIntBuffer();
+		IntBuffer buffer = ByteBuffer.allocateDirect(64)
+				.order(ByteOrder.nativeOrder())
+				.asIntBuffer();
 		Gdx.gl.glGetIntegerv(key, buffer);
 		return buffer.get();
 	}
 
 	private static float getSingleFloat(int key) {
 		FloatBuffer buffer = ByteBuffer.allocateDirect(64)
-									 .order(ByteOrder.nativeOrder())
-									 .asFloatBuffer();
+				.order(ByteOrder.nativeOrder())
+				.asFloatBuffer();
 		Gdx.gl.glGetFloatv(key, buffer);
 		return buffer.get();
 	}
@@ -71,8 +72,9 @@ public class GLUtil {
 		if(minSmoothLineWidth != -1)
 			return minSmoothLineWidth;
 
-		IntBuffer
-				buffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asIntBuffer();
+		IntBuffer buffer = ByteBuffer.allocateDirect(64)
+				.order(ByteOrder.nativeOrder())
+				.asIntBuffer();
 		Gdx.gl.glGetIntegerv(GL_SMOOTH_LINE_WIDTH_RANGE, buffer);
 		minSmoothLineWidth = buffer.get();
 		maxSmoothLineWidth = buffer.get();
@@ -83,8 +85,9 @@ public class GLUtil {
 		if(maxSmoothLineWidth != -1)
 			return maxSmoothLineWidth;
 
-		IntBuffer
-				buffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asIntBuffer();
+		IntBuffer buffer = ByteBuffer.allocateDirect(64)
+				.order(ByteOrder.nativeOrder())
+				.asIntBuffer();
 		Gdx.gl.glGetIntegerv(GL_SMOOTH_LINE_WIDTH_RANGE, buffer);
 		minSmoothLineWidth = buffer.get();
 		maxSmoothLineWidth = buffer.get();
@@ -101,8 +104,9 @@ public class GLUtil {
 		if(minAliasedLineWidth != -1)
 			return minAliasedLineWidth;
 
-		IntBuffer
-				buffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asIntBuffer();
+		IntBuffer buffer = ByteBuffer.allocateDirect(64)
+				.order(ByteOrder.nativeOrder())
+				.asIntBuffer();
 		Gdx.gl.glGetIntegerv(GL_ALIASED_LINE_WIDTH_RANGE, buffer);
 		minAliasedLineWidth = buffer.get();
 		maxAliasedLineWidth = buffer.get();
@@ -113,8 +117,9 @@ public class GLUtil {
 		if(maxAliasedLineWidth != -1)
 			return maxAliasedLineWidth;
 
-		IntBuffer
-				buffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asIntBuffer();
+		IntBuffer buffer = ByteBuffer.allocateDirect(64)
+				.order(ByteOrder.nativeOrder())
+				.asIntBuffer();
 		Gdx.gl.glGetIntegerv(GL_ALIASED_LINE_WIDTH_RANGE, buffer);
 		minAliasedLineWidth = buffer.get();
 		maxAliasedLineWidth = buffer.get();

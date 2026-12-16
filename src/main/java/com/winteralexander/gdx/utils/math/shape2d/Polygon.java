@@ -26,8 +26,8 @@ public class Polygon implements Shape {
 	private final FloatSupplier angle;
 	private final com.badlogic.gdx.math.Polygon polygon;
 
-	private final com.badlogic.gdx.math.Polygon
-			tmpRectPolygon = new com.badlogic.gdx.math.Polygon(new float[8]);
+	private final com.badlogic.gdx.math.Polygon tmpRectPolygon = new com.badlogic.gdx.math.Polygon(
+			new float[8]);
 	private final Vector2 tmpCircleCenter = new Vector2();
 	private final Vector2 tmpStart = new Vector2(), tmpEnd = new Vector2();
 

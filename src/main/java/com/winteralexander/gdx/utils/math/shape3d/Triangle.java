@@ -177,9 +177,10 @@ public class Triangle {
 		tmpDir2.set(tmpDir1).crs(plane.normal).nor();
 
 		float base = tmpDir1.len();
-		float height = Math.abs(tmpDir2.dot(tmpRay3.origin.x - tmpRay1.origin.x,
-				tmpRay3.origin.y - tmpRay1.origin.y,
-				tmpRay3.origin.z - tmpRay1.origin.z));
+		float height = Math.abs(
+				tmpDir2.dot(tmpRay3.origin.x - tmpRay1.origin.x,
+						tmpRay3.origin.y - tmpRay1.origin.y,
+						tmpRay3.origin.z - tmpRay1.origin.z));
 
 		return base * height / 2f;
 	}
@@ -250,9 +251,12 @@ public class Triangle {
 
 		for(int i = 1; i <= 3; i++) {
 			Vector3 p = getPoint(i);
-			sb.append(p.x).append("f, ").append(p.y).append("f, ").append(p.z).append(i == 3
-							? "f)"
-							: "f, ");
+			sb.append(p.x)
+					.append("f, ")
+					.append(p.y)
+					.append("f, ")
+					.append(p.z)
+					.append(i == 3 ? "f)" : "f, ");
 		}
 
 		return sb.toString();

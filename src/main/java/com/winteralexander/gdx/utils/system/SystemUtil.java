@@ -162,10 +162,9 @@ public class SystemUtil {
 	public static String[] getCPUs() throws IOException, InterruptedException {
 		if(isLinux()) {
 			return Stream.of(ProcessUtil.execute("cat", "/proc/cpuinfo").split("\n\n"))
-					.map(page
-							-> Arrays.stream(page.split("\n"))
-									.filter(line -> line.startsWith("model name"))
-									.findFirst())
+					.map(page -> Arrays.stream(page.split("\n"))
+							.filter(line -> line.startsWith("model name"))
+							.findFirst())
 					.filter(Optional::isPresent)
 					.map(Optional::get)
 					.map(s -> s.substring(s.indexOf(":") + 1))
@@ -177,7 +176,7 @@ public class SystemUtil {
 		if(isWindows()) {
 			return Stream
 					.of(ProcessUtil.execute("powershell", "(Get-WmiObject Win32_Processor).Name")
-									.split("\n"))
+							.split("\n"))
 					.map(String::trim)
 					.filter(l -> !l.isEmpty())
 					.toArray(String[] ::new);
@@ -196,10 +195,9 @@ public class SystemUtil {
 					.filter(line -> line.contains(" VGA "))
 					.map(line -> line.split(" ")[0])
 					.map(id -> unchecked(() -> ProcessUtil.execute("lspci", "-v", "-s", id)))
-					.map(page
-							-> Arrays.stream(page.split("\n"))
-									.filter(line -> line.contains("Subsystem:"))
-									.findFirst())
+					.map(page -> Arrays.stream(page.split("\n"))
+							.filter(line -> line.contains("Subsystem:"))
+							.findFirst())
 					.filter(Optional::isPresent)
 					.map(Optional::get)
 					.map(s -> s.substring(s.indexOf(":") + 1))
@@ -233,29 +231,29 @@ public class SystemUtil {
 		if(isLinux()) {
 			String[] memInfo = ProcessUtil.execute("cat", "/proc/meminfo").split("\n");
 			long memTotal = Stream.of(memInfo)
-									.filter(line -> line.startsWith("MemTotal:"))
-									.map(l -> l.substring(l.indexOf(":") + 1))
-									.map(String::trim)
-									.map(l -> l.split(" ")[0])
-									.map(s -> NumberUtil.tryParseLong(s, -1L))
-									.findFirst()
-									.orElse(-1L);
+					.filter(line -> line.startsWith("MemTotal:"))
+					.map(l -> l.substring(l.indexOf(":") + 1))
+					.map(String::trim)
+					.map(l -> l.split(" ")[0])
+					.map(s -> NumberUtil.tryParseLong(s, -1L))
+					.findFirst()
+					.orElse(-1L);
 			long memFree = Stream.of(memInfo)
-								   .filter(line -> line.startsWith("MemFree:"))
-								   .map(l -> l.substring(l.indexOf(":") + 1))
-								   .map(String::trim)
-								   .map(l -> l.split(" ")[0])
-								   .map(s -> NumberUtil.tryParseLong(s, -1L))
-								   .findFirst()
-								   .orElse(-1L);
+					.filter(line -> line.startsWith("MemFree:"))
+					.map(l -> l.substring(l.indexOf(":") + 1))
+					.map(String::trim)
+					.map(l -> l.split(" ")[0])
+					.map(s -> NumberUtil.tryParseLong(s, -1L))
+					.findFirst()
+					.orElse(-1L);
 			long memAvailable = Stream.of(memInfo)
-										.filter(line -> line.startsWith("MemAvailable:"))
-										.map(l -> l.substring(l.indexOf(":") + 1))
-										.map(String::trim)
-										.map(l -> l.split(" ")[0])
-										.map(s -> NumberUtil.tryParseLong(s, -1L))
-										.findFirst()
-										.orElse(-1L);
+					.filter(line -> line.startsWith("MemAvailable:"))
+					.map(l -> l.substring(l.indexOf(":") + 1))
+					.map(String::trim)
+					.map(l -> l.split(" ")[0])
+					.map(s -> NumberUtil.tryParseLong(s, -1L))
+					.findFirst()
+					.orElse(-1L);
 
 			if(memTotal < 0L || memFree < 0L || memAvailable < 0L)
 				throw new IOException("Failed to parse output of /proc/meminfo");
@@ -286,8 +284,8 @@ public class SystemUtil {
 
 		if(isMac()) {
 			String test = ProcessUtil.execute("sysctl", "-n", "hw.memsize")
-								  .replaceAll("\n", "")
-								  .trim();
+					.replaceAll("\n", "")
+					.trim();
 			long totalMemory = NumberUtil.tryParseLong(test, -1L);
 
 			if(totalMemory < 0L)
@@ -296,39 +294,37 @@ public class SystemUtil {
 			String[] vmStat = ProcessUtil.execute("vm_stat").split("\n");
 			String pageSizeStr = "page size of";
 			long pageSize = Stream.of(vmStat)
-									.filter(l -> l.contains(pageSizeStr))
-									.map(l
-											-> l.substring(l.indexOf(pageSizeStr)
-													+ pageSizeStr.length()))
-									.map(String::trim)
-									.map(l -> l.split(" ")[0])
-									.map(String::trim)
-									.map(s -> NumberUtil.tryParseLong(s, -1L))
-									.findFirst()
-									.orElse(-1L);
+					.filter(l -> l.contains(pageSizeStr))
+					.map(l -> l.substring(l.indexOf(pageSizeStr) + pageSizeStr.length()))
+					.map(String::trim)
+					.map(l -> l.split(" ")[0])
+					.map(String::trim)
+					.map(s -> NumberUtil.tryParseLong(s, -1L))
+					.findFirst()
+					.orElse(-1L);
 
 			if(pageSize < 0L)
 				throw new IOException("Failed to retrieve page size of vm_stat");
 			long pagesFree = Stream.of(vmStat)
-									 .filter(l -> l.contains("Pages free:"))
-									 .map(l -> l.substring(l.indexOf(':') + 1))
-									 .map(l -> l.split("\\.")[0])
-									 .map(String::trim)
-									 .map(s -> NumberUtil.tryParseLong(s, -1L))
-									 .findFirst()
-									 .orElse(-1L);
+					.filter(l -> l.contains("Pages free:"))
+					.map(l -> l.substring(l.indexOf(':') + 1))
+					.map(l -> l.split("\\.")[0])
+					.map(String::trim)
+					.map(s -> NumberUtil.tryParseLong(s, -1L))
+					.findFirst()
+					.orElse(-1L);
 
 			if(pagesFree < 0L)
 				throw new IOException("Failed to retrieve free pages of vm_stat");
 
 			long pagesSpeculative = Stream.of(vmStat)
-											.filter(l -> l.contains("Pages speculative:"))
-											.map(l -> l.substring(l.indexOf(':') + 1))
-											.map(l -> l.split("\\.")[0])
-											.map(String::trim)
-											.map(s -> NumberUtil.tryParseLong(s, -1L))
-											.findFirst()
-											.orElse(-1L);
+					.filter(l -> l.contains("Pages speculative:"))
+					.map(l -> l.substring(l.indexOf(':') + 1))
+					.map(l -> l.split("\\.")[0])
+					.map(String::trim)
+					.map(s -> NumberUtil.tryParseLong(s, -1L))
+					.findFirst()
+					.orElse(-1L);
 
 			long freeMem = pagesFree * pageSize;
 			long availableMem = freeMem;

@@ -643,7 +643,8 @@ public class CollectionUtil {
 	public static <T> ObjectSet<T> toGdxSet(Iterator<T> iterator, int initialCapacity) {
 		ObjectSet<T> set = initialCapacity <= 0
 				? new ObjectSet<>()
-				: new ObjectSet<>(initialCapacity);
+				: new ObjectSet<>(
+						  initialCapacity);
 		while(iterator.hasNext())
 			set.add(iterator.next());
 		return set;
@@ -694,7 +695,8 @@ public class CollectionUtil {
 			totalLength += array.length;
 
 		@SuppressWarnings("unchecked")
-		T[] result = (T[])java.lang.reflect.Array.newInstance(type, totalLength);
+		T[] result = (
+				T[])java.lang.reflect.Array.newInstance(type, totalLength);
 
 		int index = 0;
 		for(T[] array : arrays) {
@@ -854,7 +856,7 @@ public class CollectionUtil {
 		return output;
 	}
 
-	@SuppressWarnings({"rawtypes", "RedundantCast", "unchecked"})
+	@SuppressWarnings({ "rawtypes", "RedundantCast", "unchecked" })
 	public static <T> Iterable<T> castIterable(Iterable<?> other) {
 		return (Iterable<T>)(Iterable)other;
 	}

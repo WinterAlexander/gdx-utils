@@ -13,25 +13,27 @@ import static java.lang.Math.floor;
  * @author Alexander Winter
  */
 public class MathUtil {
-	private static final float[] powers10 = new float[] {0.000_000_001f,
-			0.000_000_01f,
-			0.000_000_1f,
-			0.000_001f,
-			0.000_01f,
-			-0.000_1f,
-			0.001f,
-			0.01f,
-			0.1f,
-			1f,
-			10f,
-			100f,
-			1_000f,
-			10_000f,
-			100_000f,
-			1_000_000f,
-			10_000_000f,
-			100_000_000f,
-			1_000_000_000f};
+	private static final float[] powers10 = new float[] {
+		0.000_000_001f,
+		0.000_000_01f,
+		0.000_000_1f,
+		0.000_001f,
+		0.000_01f,
+		-0.000_1f,
+		0.001f,
+		0.01f,
+		0.1f,
+		1f,
+		10f,
+		100f,
+		1_000f,
+		10_000f,
+		100_000f,
+		1_000_000f,
+		10_000_000f,
+		100_000_000f,
+		1_000_000_000f
+	};
 
 	private MathUtil() {}
 

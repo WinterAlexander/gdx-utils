@@ -80,7 +80,8 @@ public class RasterizationUtilTest {
 
 		for(int x = x0; x * sx <= x1 * sx; x += sx) {
 			for(int y = y0; y * sy <= y1 * sy; y += sy) {
-				boolean i1 = Intersector.intersectSegments(startX,
+				boolean i1 = Intersector.intersectSegments(
+									 startX,
 									 startY,
 									 endX,
 									 endY,
@@ -90,7 +91,8 @@ public class RasterizationUtilTest {
 									 y,
 									 p)
 						&& p.dst2(x, y) > 0f && p.dst2(x + 1f, y) > 0f;
-				boolean i2 = Intersector.intersectSegments(startX,
+				boolean i2 = Intersector.intersectSegments(
+									 startX,
 									 startY,
 									 endX,
 									 endY,
@@ -100,7 +102,8 @@ public class RasterizationUtilTest {
 									 y + 1f,
 									 p)
 						&& p.dst2(x, y) > 0f && p.dst2(x, y + 1f) > 0f;
-				boolean i3 = Intersector.intersectSegments(startX,
+				boolean i3 = Intersector.intersectSegments(
+									 startX,
 									 startY,
 									 endX,
 									 endY,
@@ -110,7 +113,8 @@ public class RasterizationUtilTest {
 									 y + 1f,
 									 p)
 						&& p.dst2(x, y + 1f) > 0f && p.dst2(x + 1f, y + 1f) > 0f;
-				boolean i4 = Intersector.intersectSegments(startX,
+				boolean i4 = Intersector.intersectSegments(
+									 startX,
 									 startY,
 									 endX,
 									 endY,

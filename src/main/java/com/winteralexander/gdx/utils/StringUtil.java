@@ -69,8 +69,8 @@ public class StringUtil {
 
 	public static String toString(long value, String digitSeparator) {
 		char[] chars = Long.toString(value).toCharArray();
-		StringBuilder sb = new StringBuilder(Math.round(chars.length
-				* 1.25f)); // one digit separator every 4 chars
+		StringBuilder sb = new StringBuilder(
+				Math.round(chars.length * 1.25f)); // one digit separator every 4 chars
 
 		for(int a = 0, i = chars.length - 1; i >= 0; a++, i--) {
 			sb.insert(0, chars[i]);

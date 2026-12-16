@@ -69,7 +69,8 @@ public class ModelViewer extends ApplicationAdapter {
 	public void create() {
 		modelBatch = new ModelBatch(new DefaultShaderProvider());
 
-		shadowLight = new DirectionalShadowLight(1_920 * 2,
+		shadowLight = new DirectionalShadowLight(
+				1_920 * 2,
 				1_080 * 2,
 				16f / 4f,
 				9f / 4f,
@@ -106,16 +107,16 @@ public class ModelViewer extends ApplicationAdapter {
 					|| instance.model.meshes.get(0).getVertexAttribute(ColorUnpacked) != null)
 				continue;
 
-			boolean hasTex = instance.model.meshes.get(0).getVertexAttribute(TextureCoordinates)
+			boolean hasTex = instance.model.meshes.get(0)
+					.getVertexAttribute(TextureCoordinates)
 					!= null;
 
 			for(int i = 0; i < instance.materials.size; i++) {
 				if(hasTex)
 					instance.materials.get(i).set(TextureAttribute.createDiffuse(loadedTex));
 				else
-					instance.materials.get(i).set(TextureAttribute.createDiffuse(j % 2 == 0
-									? tex1
-									: tex2));
+					instance.materials.get(i)
+							.set(TextureAttribute.createDiffuse(j % 2 == 0 ? tex1 : tex2));
 			}
 			j++;
 		}
@@ -142,7 +143,8 @@ public class ModelViewer extends ApplicationAdapter {
 					ShortBuffer idxBuffer = mesh.getIndicesBuffer(false);
 
 					int vSize = mesh.getVertexSize() / 4;
-					int norOffset = mesh.getVertexAttribute(VertexAttributes.Usage.Normal).offset
+					int norOffset = mesh.getVertexAttribute(VertexAttributes.Usage.Normal)
+							.offset
 							/ 4;
 
 					for(int tri = 0; tri < mesh.getNumIndices() / 3; tri++) {

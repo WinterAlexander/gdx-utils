@@ -55,9 +55,8 @@ public class Rectangle implements Shape {
 	}
 
 	public Rectangle(Supplier<com.badlogic.gdx.math.Rectangle> gdxRect) {
-		this(new Vec2Supplier(v
-					 -> v.set(gdxRect.get().x + gdxRect.get().width / 2f,
-							 gdxRect.get().y + gdxRect.get().height / 2f)),
+		this(new Vec2Supplier(v -> v.set(gdxRect.get().x + gdxRect.get().width / 2f,
+										gdxRect.get().y + gdxRect.get().height / 2f)),
 				new Vec2Supplier(v -> v.set(gdxRect.get().width, gdxRect.get().height)));
 	}
 
@@ -231,7 +230,8 @@ public class Rectangle implements Shape {
 
 			tmpVec2.set(getPosition()).sub(((Circle)shape).getPosition());
 
-			return Math.abs(tmpVec2.x) <= getSize().x / 2f - ((Circle)shape).getRadius()
+			return Math.abs(tmpVec2.x) <= getSize()
+					.x / 2f - ((Circle)shape).getRadius()
 					&& Math.abs(tmpVec2.y) <= getSize().y / 2f - ((Circle)shape).getRadius();
 		}
 
@@ -242,7 +242,8 @@ public class Rectangle implements Shape {
 
 			tmpVec2.set(getPosition()).sub(((Annulus)shape).getPosition());
 
-			return Math.abs(tmpVec2.x) <= getSize().x / 2f - ((Annulus)shape).getOuterRadius()
+			return Math.abs(tmpVec2.x) <= getSize()
+					.x / 2f - ((Annulus)shape).getOuterRadius()
 					&& Math.abs(tmpVec2.y) <= getSize().y / 2f - ((Annulus)shape).getOuterRadius();
 		}
 

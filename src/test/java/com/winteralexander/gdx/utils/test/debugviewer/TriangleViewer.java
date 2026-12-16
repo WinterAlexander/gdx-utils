@@ -142,7 +142,8 @@ public class TriangleViewer implements ApplicationListener {
 		InputUtil.registerInput(new InputAdapter() {
 			@Override
 			public boolean keyDown(int keycode) {
-				float amount = (Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) ? -1f : 1f)
+				float amount = (
+									   Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) ? -1f : 1f)
 						* Gdx.graphics.getDeltaTime();
 				switch(keycode) {
 					case Input.Keys.X:
@@ -217,7 +218,8 @@ public class TriangleViewer implements ApplicationListener {
 	public void render() {
 
 		try {
-			intersection = intersectTriangleTriangle(triangles.get(0),
+			intersection = intersectTriangleTriangle(
+					triangles.get(0),
 					triangles.get(1),
 					1e-5f,
 					intersectionSegment);

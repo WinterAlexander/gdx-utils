@@ -46,7 +46,8 @@ public class TextureUtil {
 	}
 
 	public static Pixmap getPixmap(TextureRegion region) {
-		Pixmap pixmap = new Pixmap(region.getRegionWidth(),
+		Pixmap pixmap = new Pixmap(
+				region.getRegionWidth(),
 				region.getRegionHeight(),
 				Format.RGBA8888);
 

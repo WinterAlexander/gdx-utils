@@ -22,29 +22,28 @@ public class AsyncCallTest {
 		MutableBox<String> result = new MutableBox<>();
 
 		async((AsyncCall.CheckedVoidFunction<Long>)Thread::sleep, 10L)
-				.when(() -> conditionFlag.get() == true)
-				.then(v -> result.set("A"))
-				.always(() -> result.set(result.get() + "B"))
-				.execute()
-				.join();
+		.when(() -> conditionFlag.get() == true)
+		.then(v -> result.set("A"))
+		.always(() -> result.set(result.get() + "B"))
+		.execute()
+		.join();
 
 		assertEquals("AB", result.get());
 
 		conditionFlag.set(false);
 
 		async((AsyncCall.CheckedVoidFunction<Long>)Thread::sleep, 10L)
-				.when(() -> conditionFlag.get() == true)
-				.then(v -> fail(".when() should protect against this call"))
-				.execute()
-				.join();
+		.when(() -> conditionFlag.get() == true)
+		.then(v -> fail(".when() should protect against this call"))
+		.execute()
+		.join();
 
 		async(() -> { throw new RuntimeException("Fail"); })
-				.when(() -> conditionFlag.get() == true)
-				.then(v -> fail("Function that always throws should never enter .then()"))
-				.except(RuntimeException.class,
-						ex -> fail(".when() should protect against this call"))
-				.always(() -> fail(".when() should protect against this call"))
-				.execute()
-				.join();
+		.when(() -> conditionFlag.get() == true)
+		.then(v -> fail("Function that always throws should never enter .then()"))
+		.except(RuntimeException.class, ex -> fail(".when() should protect against this call"))
+		.always(() -> fail(".when() should protect against this call"))
+		.execute()
+		.join();
 	}
 }

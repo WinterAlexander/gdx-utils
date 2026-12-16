@@ -58,11 +58,13 @@ public class StreamUtilTest {
 
 	@Test
 	public void testUTFStringSerialization() throws IOException {
-		String[] strs = new String[] {"Hello world\nhow are you today??",
-				"你好我叫凯文　こんにちわ私はケヴィンです",
-				"public static void main(String[] args) { System.out.println(\"Hello world!\"); }",
-				"{ data: \"Hello\", value: 15 }",
-				"éè😘"};
+		String[] strs = new String[] {
+			"Hello world\nhow are you today??",
+			"你好我叫凯文　こんにちわ私はケヴィンです",
+			"public static void main(String[] args) { System.out.println(\"Hello world!\"); }",
+			"{ data: \"Hello\", value: 15 }",
+			"éè😘"
+		};
 		ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
 		for(String string : strs)

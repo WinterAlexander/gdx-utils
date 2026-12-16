@@ -196,7 +196,7 @@ public class ReflectionUtil {
 		throw new IllegalArgumentException("Field " + field + " not found for type " + type);
 	}
 
-	@SuppressWarnings({"unchecked", "StringEquality"})
+	@SuppressWarnings({ "unchecked", "StringEquality" })
 	public static <T> T call(Object object, String method, Object... params) {
 		ensureNotNull(object, "object");
 		ensureNotNull(method, "method");
@@ -229,7 +229,7 @@ public class ReflectionUtil {
 				+ object.getClass());
 	}
 
-	@SuppressWarnings({"unchecked", "StringEquality"})
+	@SuppressWarnings({ "unchecked", "StringEquality" })
 	public static <T> T callStatic(Class<?> type, String method, Object... params) {
 		ensureNotNull(method, "method");
 
@@ -516,11 +516,13 @@ public class ReflectionUtil {
 			field.setAccessible(true);
 			Object unsafe = field.get(null);
 
-			Method putObjectVolatile = unsafeClass.getDeclaredMethod("putObjectVolatile",
+			Method putObjectVolatile = unsafeClass.getDeclaredMethod(
+					"putObjectVolatile",
 					Object.class,
 					long.class,
 					Object.class);
-			Method staticFieldOffset = unsafeClass.getDeclaredMethod("staticFieldOffset",
+			Method staticFieldOffset = unsafeClass.getDeclaredMethod(
+					"staticFieldOffset",
 					Field.class);
 
 			Class<?> loggerClass = Class.forName("jdk.internal.module.IllegalAccessLogger");
@@ -593,7 +595,9 @@ public class ReflectionUtil {
 	private static void scanDirectory(File directory, Array<String> out) throws IOException {
 		try(Stream<Path> stream = Files.walk(directory.toPath())) {
 			stream.filter(Files::isRegularFile)
-					.forEach(p -> out.add(directory.toPath().relativize(p).toString()));
+					.forEach(p -> out.add(directory.toPath()
+									.relativize(p)
+									.toString()));
 		}
 	}
 

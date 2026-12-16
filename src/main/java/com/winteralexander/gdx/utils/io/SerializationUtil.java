@@ -394,7 +394,7 @@ public class SerializationUtil {
 		writeFloat(stream, vector.w);
 	}
 
-	@SuppressWarnings({"unchecked", "RedundantCast"})
+	@SuppressWarnings({ "unchecked", "RedundantCast" })
 	public static <T> T readAny(InputStream stream, Class<T> type) throws IOException {
 		if(Readable.class.isAssignableFrom(type))
 			// this cast is not redundant, this is an error from IntelliJ

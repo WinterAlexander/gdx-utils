@@ -140,11 +140,14 @@ public class Intersector3DTest {
 
 			float precision = 0f;
 
-			precision = Math.max(precision,
+			precision = Math.max(
+					precision,
 					Math.abs(tmpIntersection.x - tmpComputedIntersection.x));
-			precision = Math.max(precision,
+			precision = Math.max(
+					precision,
 					Math.abs(tmpIntersection.y - tmpComputedIntersection.y));
-			precision = Math.max(precision,
+			precision = Math.max(
+					precision,
 					Math.abs(tmpIntersection.z - tmpComputedIntersection.z));
 			worstPrecision = Math.max(worstPrecision, precision);
 
@@ -190,8 +193,11 @@ public class Intersector3DTest {
 			segment2.a.set(ray.getEndPoint(tmpIntersection, startRay2));
 			segment2.b.set(ray.getEndPoint(tmpIntersection, endRay2));
 
-			LineIntersectionResult
-					result = intersectSegmentSegment(segment1, segment2, 1e-5f, tmpIntersection);
+			LineIntersectionResult result = intersectSegmentSegment(
+					segment1,
+					segment2,
+					1e-5f,
+					tmpIntersection);
 			LineIntersectionResult expected = shouldIntersect ? COLLINEAR : NONE;
 
 			assertEquals("Fail at iteration " + i, expected, result);
@@ -495,7 +501,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testTriangleTriangleProblemCases() {
-		Triangle tri1 = new Triangle(0.0f,
+		Triangle tri1 = new Triangle(
+				0.0f,
 				-0.125f,
 				0.0f,
 				-0.14110705f,
@@ -504,14 +511,16 @@ public class Intersector3DTest {
 				-0.017018497f,
 				-0.125f,
 				-0.497297f);
-		Ray ray = new Ray(new Vector3(0.0f, -0.125f, -0.45642146f),
+		Ray ray = new Ray(
+				new Vector3(0.0f, -0.125f, -0.45642146f),
 				new Vector3(0.98767936f, 0.0f, -0.15649126f));
 		SegmentPlus segment = new SegmentPlus();
 
 		assertTrue(intersectTriangleRay(tri1, ray, 1e-5f, segment));
 		assertTrue(segment.len() > 0.1f);
 
-		Triangle tri2 = new Triangle(-0.13664198f,
+		Triangle tri2 = new Triangle(
+				-0.13664198f,
 				-0.108143f,
 				-0.42037648f,
 				0.0f,
@@ -524,7 +533,8 @@ public class Intersector3DTest {
 		assertEquals(NONCOPLANAR_FACE_FACE, intersectTriangleTriangle(tri1, tri2, 1e-5f, segment));
 
 		tri1 = new Triangle(-6.067458f, 1.0f, -54.408623f, -7.5f, 1.0f, -50.0f, 0.0f, 1.0f, -50.0f);
-		tri2 = new Triangle(-8.03373f,
+		tri2 = new Triangle(
+				-8.03373f,
 				1.0f,
 				-52.20431f,
 				-6.1592236f,
@@ -538,7 +548,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void rayTriangleSinglePointNonCoplanar() {
-		Triangle tri = new Triangle(new Vector3(-0.70710677f, 1.3f, 5.9604645E-8f),
+		Triangle tri = new Triangle(
+				new Vector3(-0.70710677f, 1.3f, 5.9604645E-8f),
 				new Vector3(5.9604645E-8f, 1.3f, 0.70710677f),
 				new Vector3(0.70710677f, 1.3f, -5.9604645E-8f));
 
@@ -592,10 +603,12 @@ public class Intersector3DTest {
 
 	@Test
 	public void testCoplanarIssue() {
-		Triangle tri1 = new Triangle(new Vector3(0.0f, -0.19999999f, 0.5f),
+		Triangle tri1 = new Triangle(
+				new Vector3(0.0f, -0.19999999f, 0.5f),
 				new Vector3(0.5f, -0.19999999f, 0.5f),
 				new Vector3(0.0f, 0.5f, 0.5f));
-		Triangle tri2 = new Triangle(new Vector3(0.0f, 0.5f, 0.5f),
+		Triangle tri2 = new Triangle(
+				new Vector3(0.0f, 0.5f, 0.5f),
 				new Vector3(0.0f, -0.19999999f, 0.5f),
 				new Vector3(0.5f, -0.19999999f, 0.5f));
 		Segment out = new SegmentPlus();
@@ -659,7 +672,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testTrianglePointIntersection() {
-		Triangle tri1 = new Triangle(-0.5f,
+		Triangle tri1 = new Triangle(
+				-0.5f,
 				0.5f,
 				-0.4209333f,
 				-0.5f,
@@ -668,7 +682,8 @@ public class Intersector3DTest {
 				-0.5f,
 				-0.5f,
 				-0.5f);
-		Triangle tri2 = new Triangle(-0.49999997f,
+		Triangle tri2 = new Triangle(
+				-0.49999997f,
 				-0.19087355f,
 				-0.45090222f,
 				-0.5f,
@@ -687,7 +702,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testTriangleEdgeIntersection() {
-		Triangle tri1 = new Triangle(0.49999994f,
+		Triangle tri1 = new Triangle(
+				0.49999994f,
 				-0.5f,
 				-0.5f,
 				0.42672676f,
@@ -696,7 +712,8 @@ public class Intersector3DTest {
 				-0.5f,
 				-0.49999994f,
 				-0.5f);
-		Triangle tri2 = new Triangle(-0.5f,
+		Triangle tri2 = new Triangle(
+				-0.5f,
 				-0.5f,
 				-0.5f,
 				-0.3436038f,
@@ -711,13 +728,15 @@ public class Intersector3DTest {
 		assertEquals(EDGE_EDGE, intersectTriangleTriangle(tri1, tri2, 1e-4f, out));
 
 		// these two segments were once a problem in the triangle triangle intersection below
-		SegmentPlus seg1 = new SegmentPlus(-0.34360343f,
+		SegmentPlus seg1 = new SegmentPlus(
+				-0.34360343f,
 				-0.49999994f,
 				-0.48763424f,
 				0.42672676f,
 				-0.5f,
 				-0.4267268f);
-		SegmentPlus seg2 = new SegmentPlus(-0.3436038f,
+		SegmentPlus seg2 = new SegmentPlus(
+				-0.3436038f,
 				-0.5f,
 				-0.48769438f,
 				-0.19087377f,
@@ -728,7 +747,8 @@ public class Intersector3DTest {
 		assertEquals(POINT, intersectSegmentSegment(seg1, seg2, 1e-4f, outV));
 		assertTrue(outV.epsilonEquals(seg1.a, 1e-3f));
 
-		tri1 = new Triangle(-0.34360343f,
+		tri1 = new Triangle(
+				-0.34360343f,
 				-0.49999994f,
 				-0.48763424f,
 				0.42672676f,
@@ -737,7 +757,8 @@ public class Intersector3DTest {
 				0.3264776f,
 				-0.5f,
 				-0.32647762f);
-		tri2 = new Triangle(-0.3436038f,
+		tri2 = new Triangle(
+				-0.3436038f,
 				-0.5f,
 				-0.48769438f,
 				-0.19087377f,
@@ -753,7 +774,8 @@ public class Intersector3DTest {
 	@Test
 	public void testCollinearSegmentIntersection() {
 		Segment segment1 = new SegmentPlus(new Vector3(0f, 0f, 0f), new Vector3(1f, 1f, 1f));
-		Segment segment2 = new SegmentPlus(new Vector3(-1f, -1f, -1f),
+		Segment segment2 = new SegmentPlus(
+				new Vector3(-1f, -1f, -1f),
 				new Vector3(0.2f, 0.2f, 0.2f));
 		Segment intersection = new SegmentPlus();
 
@@ -765,7 +787,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testFailingCollinearSegmentIntersection() {
-		Segment segment1 = new SegmentPlus(0.42672676f,
+		Segment segment1 = new SegmentPlus(
+				0.42672676f,
 				-0.5f,
 				-0.4267268f,
 				-0.5f,
@@ -783,7 +806,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testCoplanarTrianglesPointEdgeBad() {
-		Triangle tri1 = new Triangle(-1.1593691f,
+		Triangle tri1 = new Triangle(
+				-1.1593691f,
 				-1.0f,
 				-53.56633f,
 				-4.9108276f,
@@ -792,7 +816,8 @@ public class Intersector3DTest {
 				-6.0674586f,
 				-1.0f,
 				-54.406296f);
-		Triangle tri2 = new Triangle(-3.842144f,
+		Triangle tri2 = new Triangle(
+				-3.842144f,
 				-1.0f,
 				-53.566772f,
 				-1.9671164f,
@@ -816,7 +841,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testSegmentSegmentPointEdge() {
-		SegmentPlus first = new SegmentPlus(-1.1593691f,
+		SegmentPlus first = new SegmentPlus(
+				-1.1593691f,
 				-1.0f,
 				-53.56633f,
 				-4.9108276f,
@@ -887,7 +913,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testOverlapAreaSpecificCase1() {
-		Triangle tri1 = new Triangle(0.027005732f,
+		Triangle tri1 = new Triangle(
+				0.027005732f,
 				0.03699881f,
 				0.0f,
 				0.8280547f,
@@ -896,7 +923,8 @@ public class Intersector3DTest {
 				0.59884685f,
 				0.05896032f,
 				0.0f);
-		Triangle tri2 = new Triangle(0.76207465f,
+		Triangle tri2 = new Triangle(
+				0.76207465f,
 				0.8283432f,
 				0.0f,
 				0.38125956f,
@@ -915,7 +943,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testOverlapAreaSpecificCase2() {
-		Triangle tri1 = new Triangle(-3.840783f,
+		Triangle tri1 = new Triangle(
+				-3.840783f,
 				1.0f,
 				-46.43367f,
 				-1.9662683f,
@@ -924,7 +953,8 @@ public class Intersector3DTest {
 				-4.500352f,
 				1.0f,
 				-46.43367f);
-		Triangle tri2 = new Triangle(-3.8407764f,
+		Triangle tri2 = new Triangle(
+				-3.8407764f,
 				1.0f,
 				-46.43367f,
 				-1.9662707f,
@@ -943,7 +973,8 @@ public class Intersector3DTest {
 
 	@Test
 	public void testOverlapComplete() {
-		Triangle tri1 = new Triangle(0.0f,
+		Triangle tri1 = new Triangle(
+				0.0f,
 				-0.19999999f,
 				-0.5f,
 				0.0f,
@@ -968,13 +999,15 @@ public class Intersector3DTest {
 
 	@Test
 	public void testProblematicSegmentIntersection() {
-		SegmentPlus seg1 = new SegmentPlus(-0.019662704f,
+		SegmentPlus seg1 = new SegmentPlus(
+				-0.019662704f,
 				0.01f,
 				-0.4779569f,
 				-0.06067458f,
 				0.01f,
 				-0.45591378f);
-		SegmentPlus seg2 = new SegmentPlus(-0.045003444f,
+		SegmentPlus seg2 = new SegmentPlus(
+				-0.045003444f,
 				0.01f,
 				-0.46433672f,
 				-0.038407777f,
