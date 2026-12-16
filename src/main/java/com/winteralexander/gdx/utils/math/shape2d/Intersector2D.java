@@ -399,11 +399,13 @@ public class Intersector2D {
 	 * @param outOverlap overlap amount in two dimension
 	 */
 	public static void computeOverlap(Rectangle rect1, Rectangle rect2, Vector2 outOverlap) {
-		outOverlap.x = Math.min(Math.min(Math.max(0f, rect2.x + rect2.width - rect1.x),
-										Math.max(0f, rect1.x + rect1.width - rect2.x)),
+		outOverlap.x = Math.min(
+				Math.min(Math.max(0f, rect2.x + rect2.width - rect1.x),
+						Math.max(0f, rect1.x + rect1.width - rect2.x)),
 				Math.min(rect1.width, rect2.width));
-		outOverlap.y = Math.min(Math.min(Math.max(0f, rect2.y + rect2.height - rect1.y),
-										Math.max(0f, rect1.y + rect1.height - rect2.y)),
+		outOverlap.y = Math.min(
+				Math.min(Math.max(0f, rect2.y + rect2.height - rect1.y),
+						Math.max(0f, rect1.y + rect1.height - rect2.y)),
 				Math.min(rect1.height, rect2.height));
 		outOverlap.x *= Math.signum(outOverlap.y);
 		outOverlap.y *= Math.signum(outOverlap.x);

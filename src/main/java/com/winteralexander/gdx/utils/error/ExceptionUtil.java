@@ -28,7 +28,7 @@ public class ExceptionUtil {
 		return depth;
 	}
 
-	@SuppressWarnings({"ReassignedVariable", "SynchronizationOnLocalVariableOrMethodParameter"})
+	@SuppressWarnings({ "ReassignedVariable", "SynchronizationOnLocalVariableOrMethodParameter" })
 	public static void appendCause(Throwable exception, Throwable cause) {
 		Throwable emptyCause = exception;
 

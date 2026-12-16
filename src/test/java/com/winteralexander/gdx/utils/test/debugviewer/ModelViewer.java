@@ -69,7 +69,8 @@ public class ModelViewer extends ApplicationAdapter {
 	public void create() {
 		modelBatch = new ModelBatch(new DefaultShaderProvider());
 
-		shadowLight = new DirectionalShadowLight(1_920 * 2,
+		shadowLight = new DirectionalShadowLight(
+				1_920 * 2,
 				1_080 * 2,
 				16f / 4f,
 				9f / 4f,
@@ -113,9 +114,8 @@ public class ModelViewer extends ApplicationAdapter {
 				if(hasTex)
 					instance.materials.get(i).set(TextureAttribute.createDiffuse(loadedTex));
 				else
-					instance.materials.get(i).set(TextureAttribute.createDiffuse(j % 2 == 0
-									? tex1
-									: tex2));
+					instance.materials.get(i)
+							.set(TextureAttribute.createDiffuse(j % 2 == 0 ? tex1 : tex2));
 			}
 			j++;
 		}

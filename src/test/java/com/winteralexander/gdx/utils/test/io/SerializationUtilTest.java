@@ -34,7 +34,8 @@ public class SerializationUtilTest {
 		Random random = new Random();
 		for(int i = 0; i < 20_000; i++) {
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
-			Color color = new Color(random.nextFloat(),
+			Color color = new Color(
+					random.nextFloat(),
 					random.nextFloat(),
 					random.nextFloat(),
 					random.nextFloat());
@@ -59,7 +60,8 @@ public class SerializationUtilTest {
 		Random random = new Random();
 		for(int i = 0; i < 20_000; i++) {
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
-			Color color = new Color(random.nextFloat(),
+			Color color = new Color(
+					random.nextFloat(),
 					random.nextFloat(),
 					random.nextFloat(),
 					random.nextFloat());
@@ -85,7 +87,8 @@ public class SerializationUtilTest {
 		for(int i = 0; i < 100; i++) {
 			Vector2 vec2 = new Vector2(random.nextFloat(), random.nextFloat());
 			Vector3 vec3 = new Vector3(random.nextFloat(), random.nextFloat(), random.nextFloat());
-			Vector4 vec4 = new Vector4(random.nextFloat(),
+			Vector4 vec4 = new Vector4(
+					random.nextFloat(),
 					random.nextFloat(),
 					random.nextFloat(),
 					random.nextFloat());

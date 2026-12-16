@@ -19,7 +19,8 @@ import static com.winteralexander.gdx.utils.Validation.ensureNotNull;
  * @param <R> return type of the async call
  */
 public class AsyncCall<R> {
-	private static final AsyncCallManager defaultManager = new AsyncCallManager(new NullLogger(),
+	private static final AsyncCallManager defaultManager = new AsyncCallManager(
+			new NullLogger(),
 			50L,
 			new ThreadPerTaskExecutor("AsyncCall executor"));
 
@@ -595,11 +596,11 @@ public class AsyncCall<R> {
 	@Override
 	protected void finalize() {
 		if(!called)
-			manager.getLogger().error("AsyncCaller was destroyed without ever being executed",
-					tracker.get());
+			manager.getLogger()
+					.error("AsyncCaller was destroyed without ever being executed", tracker.get());
 	}
 
-	@SuppressWarnings({"unchecked", "rawtypes"})
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	private boolean dispatch(Exception exception) {
 		for(Entry<Class<? extends Exception>, ExceptionCallback> entry : exCallbacks.entries()) {
 			if(entry.key.isInstance(exception)) {

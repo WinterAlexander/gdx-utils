@@ -133,7 +133,7 @@ public class LongFloatMapTest {
 		assertEquals(-1f, map.remove(0, -1f), 0f);
 		assertEquals(6f, map.remove(3, -1f), 0f);
 		assertFalse(map.containsKey(3));
-		for(long key : new long[] {1, 2, 4, 5, 6}) {
+		for(long key : new long[] { 1, 2, 4, 5, 6 }) {
 			assertTrue("key " + key + " should survive cluster repair", map.containsKey(key));
 			assertEquals(key * 2f, map.get(key, -1f), 0f);
 		}

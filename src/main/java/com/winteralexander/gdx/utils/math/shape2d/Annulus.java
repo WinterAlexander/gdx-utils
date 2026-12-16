@@ -41,8 +41,8 @@ public class Annulus implements Shape {
 		tmpInnerCircle = new Circle(position, innerRadius);
 
 		boundingRectangle = new Rectangle(position,
-				new Vec2Supplier(v
-						-> v.set(outerRadius.getAsFloat(), outerRadius.getAsFloat()).scl(2f)));
+				new Vec2Supplier(
+						v -> v.set(outerRadius.getAsFloat(), outerRadius.getAsFloat()).scl(2f)));
 	}
 
 	@Override

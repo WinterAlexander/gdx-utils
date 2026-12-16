@@ -854,7 +854,7 @@ public class CollectionUtil {
 		return output;
 	}
 
-	@SuppressWarnings({"rawtypes", "RedundantCast", "unchecked"})
+	@SuppressWarnings({ "rawtypes", "RedundantCast", "unchecked" })
 	public static <T> Iterable<T> castIterable(Iterable<?> other) {
 		return (Iterable<T>)(Iterable)other;
 	}

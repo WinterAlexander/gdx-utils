@@ -20,20 +20,24 @@ import static java.lang.Math.*;
  */
 public class Intersector3D {
 	private static final Ray tmpIntersectRay = new Ray();
-	private static final Ray tmpEdgeLine1 = new Ray(), tmpEdgeLine2 = new Ray(),
-							 tmpEdgeLine3 = new Ray();
-	private static final Vector3 tmpIntersection1 = new Vector3(), tmpIntersection2 = new Vector3(),
-								 tmpIntersection3 = new Vector3();
-	private static final SegmentPlus
-			tmpSegment1 = new SegmentPlus(),
-			tmpSegment2 = new SegmentPlus(), tmpSegmentOut = new SegmentPlus();
-	private static final Vector3 tmpSegDir1 = new Vector3(), tmpSegDir2 = new Vector3(),
-								 tmpVec1 = new Vector3(), tmpVec2 = new Vector3();
+	private static final Ray tmpEdgeLine1 = new Ray(),
+			tmpEdgeLine2 = new Ray(),
+			tmpEdgeLine3 = new Ray();
+	private static final Vector3 tmpIntersection1 = new Vector3(),
+			tmpIntersection2 = new Vector3(),
+			tmpIntersection3 = new Vector3();
+	private static final SegmentPlus tmpSegment1 = new SegmentPlus(),
+			tmpSegment2 = new SegmentPlus(),
+			tmpSegmentOut = new SegmentPlus();
+	private static final Vector3 tmpSegDir1 = new Vector3(),
+			tmpSegDir2 = new Vector3(),
+			tmpVec1 = new Vector3(),
+			tmpVec2 = new Vector3();
 	private static final Triangle tmpTriangle = new Triangle();
 	private static final Plane tmpPlane = new Plane();
-	private static final Polygon
-			tmpPolygon1 = new Polygon(new float[6]),
-			tmpPolygon2 = new Polygon(new float[6]), tmpPolygon3 = new Polygon(new float[6]);
+	private static final Polygon tmpPolygon1 = new Polygon(new float[6]),
+			tmpPolygon2 = new Polygon(new float[6]),
+			tmpPolygon3 = new Polygon(new float[6]);
 
 	private Intersector3D() {}
 
@@ -208,7 +212,8 @@ public class Intersector3D {
 			Vector3 secondEnd,
 			float tol,
 			Vector3 out) {
-		LineIntersectionResult result = intersectSegmentSegment(firstStart,
+		LineIntersectionResult result = intersectSegmentSegment(
+				firstStart,
 				firstEnd,
 				secondStart,
 				secondEnd,
@@ -228,7 +233,8 @@ public class Intersector3D {
 			Vector3 secondEnd,
 			float tol,
 			Segment out) {
-		LineIntersectionResult result = intersectRayRay(firstStart,
+		LineIntersectionResult result = intersectRayRay(
+				firstStart,
 				tmpSegDir1.set(firstEnd).sub(firstStart).nor(),
 				secondStart,
 				tmpSegDir2.set(secondEnd).sub(secondStart).nor(),
@@ -370,17 +376,21 @@ public class Intersector3D {
 								   tmpIntersection2)
 								== COLLINEAR);
 
-		float dist1A = tmpIntersectRay.direction.dot(tmpSegment1.a.x - tmpIntersectRay.origin.x,
+		float dist1A = tmpIntersectRay.direction.dot(
+				tmpSegment1.a.x - tmpIntersectRay.origin.x,
 				tmpSegment1.a.y - tmpIntersectRay.origin.y,
 				tmpSegment1.a.z - tmpIntersectRay.origin.z);
-		float dist1B = tmpIntersectRay.direction.dot(tmpSegment1.b.x - tmpIntersectRay.origin.x,
+		float dist1B = tmpIntersectRay.direction.dot(
+				tmpSegment1.b.x - tmpIntersectRay.origin.x,
 				tmpSegment1.b.y - tmpIntersectRay.origin.y,
 				tmpSegment1.b.z - tmpIntersectRay.origin.z);
 
-		float dist2A = tmpIntersectRay.direction.dot(tmpSegment2.a.x - tmpIntersectRay.origin.x,
+		float dist2A = tmpIntersectRay.direction.dot(
+				tmpSegment2.a.x - tmpIntersectRay.origin.x,
 				tmpSegment2.a.y - tmpIntersectRay.origin.y,
 				tmpSegment2.a.z - tmpIntersectRay.origin.z);
-		float dist2B = tmpIntersectRay.direction.dot(tmpSegment2.b.x - tmpIntersectRay.origin.x,
+		float dist2B = tmpIntersectRay.direction.dot(
+				tmpSegment2.b.x - tmpIntersectRay.origin.x,
 				tmpSegment2.b.y - tmpIntersectRay.origin.y,
 				tmpSegment2.b.z - tmpIntersectRay.origin.z);
 
@@ -451,7 +461,8 @@ public class Intersector3D {
 			Vector3 end = first.getPoint((i + 1) % 3 + 1);
 			for(int j = 0; j < 3; j++) {
 
-				LineIntersectionResult result = intersectSegmentSegment(start,
+				LineIntersectionResult result = intersectSegmentSegment(
+						start,
 						end,
 						second.getPoint(j + 1),
 						second.getPoint((j + 1) % 3 + 1),
@@ -647,10 +658,12 @@ public class Intersector3D {
 		}
 
 		if(result1 == POINT) {
-			float t = tmpEdgeLine1.direction.dot(tmpIntersection1.x - tmpEdgeLine1.origin.x,
+			float t = tmpEdgeLine1.direction.dot(
+					tmpIntersection1.x - tmpEdgeLine1.origin.x,
 					tmpIntersection1.y - tmpEdgeLine1.origin.y,
 					tmpIntersection1.z - tmpEdgeLine1.origin.z);
-			float tEnd = tmpEdgeLine1.direction.dot(triangle.p2.x - tmpEdgeLine1.origin.x,
+			float tEnd = tmpEdgeLine1.direction.dot(
+					triangle.p2.x - tmpEdgeLine1.origin.x,
 					triangle.p2.y - tmpEdgeLine1.origin.y,
 					triangle.p2.z - tmpEdgeLine1.origin.z);
 
@@ -659,10 +672,12 @@ public class Intersector3D {
 		}
 
 		if(result2 == POINT) {
-			float t = tmpEdgeLine2.direction.dot(tmpIntersection2.x - tmpEdgeLine2.origin.x,
+			float t = tmpEdgeLine2.direction.dot(
+					tmpIntersection2.x - tmpEdgeLine2.origin.x,
 					tmpIntersection2.y - tmpEdgeLine2.origin.y,
 					tmpIntersection2.z - tmpEdgeLine2.origin.z);
-			float tEnd = tmpEdgeLine2.direction.dot(triangle.p3.x - tmpEdgeLine2.origin.x,
+			float tEnd = tmpEdgeLine2.direction.dot(
+					triangle.p3.x - tmpEdgeLine2.origin.x,
 					triangle.p3.y - tmpEdgeLine2.origin.y,
 					triangle.p3.z - tmpEdgeLine2.origin.z);
 
@@ -671,10 +686,12 @@ public class Intersector3D {
 		}
 
 		if(result3 == POINT) {
-			float t = tmpEdgeLine3.direction.dot(tmpIntersection3.x - tmpEdgeLine3.origin.x,
+			float t = tmpEdgeLine3.direction.dot(
+					tmpIntersection3.x - tmpEdgeLine3.origin.x,
 					tmpIntersection3.y - tmpEdgeLine3.origin.y,
 					tmpIntersection3.z - tmpEdgeLine3.origin.z);
-			float tEnd = tmpEdgeLine3.direction.dot(triangle.p1.x - tmpEdgeLine3.origin.x,
+			float tEnd = tmpEdgeLine3.direction.dot(
+					triangle.p1.x - tmpEdgeLine3.origin.x,
 					triangle.p1.y - tmpEdgeLine3.origin.y,
 					triangle.p1.z - tmpEdgeLine3.origin.z);
 
@@ -759,7 +776,8 @@ public class Intersector3D {
 		tmpSegDir2.set(tmpSegDir1).crs(normal);
 
 		float len2 = tmpSegDir1.len2();
-		float h2 = tmpSegDir2.dot(triangle.p3.x - triangle.p1.x,
+		float h2 = tmpSegDir2.dot(
+				triangle.p3.x - triangle.p1.x,
 				triangle.p3.y - triangle.p1.y,
 				triangle.p3.z - triangle.p1.z);
 

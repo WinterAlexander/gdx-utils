@@ -27,11 +27,11 @@ public class GdxShapeUtilTest {
 		bound.set(0f, 0f, 100f, 100f);
 
 		Rectangle[] rects = new Rectangle[] {
-				new Rectangle(10f, 20f, 10f, 5f),
-				new Rectangle(90f, 20f, 10f, 12f),
-				new Rectangle(30f, 40f, 10f, 10f),
-				new Rectangle(30f, 70f, 10f, 10f),
-				new Rectangle(80f, 90f, 5f, 5f),
+			new Rectangle(10f, 20f, 10f, 5f),
+			new Rectangle(90f, 20f, 10f, 12f),
+			new Rectangle(30f, 40f, 10f, 10f),
+			new Rectangle(30f, 70f, 10f, 10f),
+			new Rectangle(80f, 90f, 5f, 5f),
 		};
 
 		Array<Rectangle> out = new Array<>();
@@ -112,10 +112,8 @@ public class GdxShapeUtilTest {
 		try {
 			BufferedImage img = new BufferedImage(100, 100, BufferedImage.TYPE_INT_ARGB);
 			for(Rectangle input : out)
-				img.getGraphics().fillRect((int)input.x,
-						(int)input.y,
-						(int)input.width,
-						(int)input.height);
+				img.getGraphics()
+						.fillRect((int)input.x, (int)input.y, (int)input.width, (int)input.height);
 			ImageIO.write(img, "PNG", new File("out.png"));
 		} catch(IOException ex) {
 			throw new RuntimeException(ex);
