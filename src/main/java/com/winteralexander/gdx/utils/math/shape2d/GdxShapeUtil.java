@@ -18,8 +18,8 @@ import java.util.function.Consumer;
 public class GdxShapeUtil {
 	private static final Rectangle outRect = new Rectangle();
 	private static final OrderedMap<Float, Array<Rectangle>> rows = new OrderedMap<>();
-	private static final Comparator<Rectangle> xRectangleComparator = (o1,
-			o2) -> Float.compare(o1.x, o2.x);
+	private static final Comparator<Rectangle> xRectangleComparator =
+			(o1, o2) -> Float.compare(o1.x, o2.x);
 
 	private static final ArrayPool<Rectangle> arrayPool = new ArrayPool<>(true, 0);
 
