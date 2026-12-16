@@ -170,7 +170,7 @@ public class SystemUtil {
 					.map(s -> s.substring(s.indexOf(":") + 1))
 					.map(String::trim)
 					.distinct()
-					.toArray(String[] ::new);
+					.toArray(String[]::new);
 		}
 
 		if(isWindows()) {
@@ -179,7 +179,7 @@ public class SystemUtil {
 							.split("\n"))
 					.map(String::trim)
 					.filter(l -> !l.isEmpty())
-					.toArray(String[] ::new);
+					.toArray(String[]::new);
 		}
 
 		if(isMac()) {
@@ -202,7 +202,7 @@ public class SystemUtil {
 					.map(Optional::get)
 					.map(s -> s.substring(s.indexOf(":") + 1))
 					.map(String::trim)
-					.toArray(String[] ::new);
+					.toArray(String[]::new);
 		}
 
 		if(isWindows()) {
@@ -212,7 +212,7 @@ public class SystemUtil {
 									.split("\n"))
 					.map(String::trim)
 					.filter(l -> !l.isEmpty())
-					.toArray(String[] ::new);
+					.toArray(String[]::new);
 		}
 
 		if(isMac()) {
@@ -221,7 +221,7 @@ public class SystemUtil {
 					.filter(l -> l.startsWith("Chipset Model:"))
 					.map(l -> l.substring(l.indexOf(':') + 1))
 					.map(String::trim)
-					.toArray(String[] ::new);
+					.toArray(String[]::new);
 		}
 
 		throw new UnsupportedOperationException("Operation not supported on this system");
